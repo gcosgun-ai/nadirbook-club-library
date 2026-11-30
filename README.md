@@ -2,7 +2,7 @@
 
 A Kindle library as a 3D reading room: 1,832 books on walnut bookcases, shelved by genre.
 
-**Open it:** https://USERNAME.github.io/nadirbook-club-library/
+**Open it:** https://gcosgun-ai.github.io/nadirbook-club-library/
 
 - **Reading Desk** — Immediate TBR and Read
 - **Classics Room** — a glass-fronted cabinet
