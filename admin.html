@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Librarian's Desk</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap");
+:root{--wall-100:#ece4d6;--wall-200:#dfd3bf;--ink:#2b2118;--ink-muted:#6b5a48;--wood-900:#3b2416;--wood-700:#4f321f;--wood-500:#8a5a36;--wood-300:#b07a4c;--brass:#b8893a;--brass-ink:#2b1d0e;--gilt:#f3e6c4;--paper:#fbf6ea;--paper-ink:#2b2118;--card-rule:#b23a2e;--wood-mahogany:#4a1c14;--glass:rgba(255,255,255,0.09);--lamp-glow:rgba(255,214,150,0.30);--floor-500:#7a4e2e;--floor-300:#9c6a41;--spine-literary:#6e1f24;--spine-classics:#1f4a3a;--spine-mystery:#1c2433;--spine-scifi:#23336b;--spine-horror:#1a1515;--spine-romance:#7a2e4a;--spine-historical:#6b3a1e;--spine-philosophy:#3d2a5c;--spine-history:#2c4a63;--spine-psychology:#1f5656;--spine-science:#4a5320;--spine-memoir:#5a4026;--spine-poetry:#5c1f3d;--spine-magazines:#3a3a3a;--spine-children:#8a3b12;--spine-reference:#1d3557;--shadow-spine:inset 2px 0 3px rgba(255,255,255,0.10), inset -3px 0 4px rgba(0,0,0,0.35);--shadow-case:0 18px 30px -12px rgba(20,10,4,0.55);--shadow-card:0 12px 28px rgba(20,10,4,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-none:0;--radius-spine:2px;--radius-plaque:3px;--radius-card:4px;--size-shelf-row:216px;--size-plank:16px;--size-book-min:150px;--size-book-max:196px;--font-display:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;--font-body:"EB Garamond", "Iowan Old Style", Georgia, serif;}
+@media (prefers-color-scheme: dark){:root{--wall-100:#1b1612;--wall-200:#130f0c;--ink:#efe6d8;--ink-muted:#b8a892;--wood-900:#2a190f;--wood-700:#2f1d12;--wood-500:#6b4429;--wood-300:#8a5a36;--brass:#c99a48;--brass-ink:#2b1d0e;--gilt:#f3e6c4;--paper:#f4ecdc;--paper-ink:#2b2118;--card-rule:#b23a2e;--wood-mahogany:#3a150f;--glass:rgba(255,255,255,0.09);--lamp-glow:rgba(255,180,90,0.22);--floor-500:#4a2f1c;--floor-300:#5e3c24;--spine-literary:#6e1f24;--spine-classics:#1f4a3a;--spine-mystery:#1c2433;--spine-scifi:#23336b;--spine-horror:#1a1515;--spine-romance:#7a2e4a;--spine-historical:#6b3a1e;--spine-philosophy:#3d2a5c;--spine-history:#2c4a63;--spine-psychology:#1f5656;--spine-science:#4a5320;--spine-memoir:#5a4026;--spine-poetry:#5c1f3d;--spine-magazines:#3a3a3a;--spine-children:#8a3b12;--spine-reference:#1d3557;}}
+html,body{margin:0;background:var(--wall-100)}
+
+* { box-sizing: border-box; }
+body {
+  font-family: var(--font-body); font-size: 17px; line-height: 26px; color: var(--ink);
+  background-color: var(--wall-100);
+  background-image: radial-gradient(ellipse 60% 380px at 50% 0, var(--lamp-glow), transparent 75%);
+  min-height: 100vh;
+}
+.beam { height: 22px; background: var(--wood-900); box-shadow: 0 6px 12px rgba(0,0,0,.35); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 96px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 52px; line-height: .95; margin: 0; }
+header p { margin: 8px 0 0; color: var(--ink-muted); }
+.who { display: flex; align-items: center; gap: 12px; color: var(--ink-muted); font-size: 15px; }
+a { color: inherit; }
+.desk { background: var(--wood-900); padding: 24px; box-shadow: var(--shadow-case); background-image: linear-gradient(180deg, rgba(255,230,190,.08), rgba(0,0,0,.2)); }
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.card {
+  background: var(--paper); color: var(--paper-ink); border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+  padding: 20px 20px 24px; position: relative;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 25px, rgba(43,33,24,.08) 25px 26px); background-position: 0 66px;
+}
+.card h2 { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 26px; line-height: 30px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--card-rule); }
+.card p { margin: 0 0 12px; font-size: 15px; line-height: 22px; }
+label { display: block; font-size: 14px; line-height: 20px; color: #6b5a48; margin: 12px 0 4px; }
+input[type=text], input[type=password], input[type=search], select {
+  width: 100%; font: inherit; font-size: 16px; color: var(--paper-ink); background: #fffdf7;
+  border: 1px solid #c9b99f; border-radius: var(--radius-plaque); padding: 8px 10px;
+}
+input:focus, select:focus { outline: 2px solid var(--brass); outline-offset: 1px; border-color: var(--brass); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 15px; color: var(--paper-ink); }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer;
+  font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--brass-ink); background-color: var(--brass); padding: 9px 16px; border-radius: var(--radius-plaque);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 45%, rgba(0,0,0,.16));
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 2px 3px rgba(0,0,0,.35); margin-top: 16px;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible { outline: 2px solid var(--paper-ink); outline-offset: 2px; }
+.btn[disabled] { opacity: .5; cursor: default; filter: none; }
+.btn.small { font-size: 11px; padding: 5px 9px; margin: 0; letter-spacing: .1em; }
+.btn.ghost { background: transparent; box-shadow: inset 0 0 0 1px #c9b99f; color: var(--paper-ink); background-image: none; }
+.link { background: none; border: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+.msg { margin-top: 12px; font-size: 15px; line-height: 22px; min-height: 22px; }
+.msg.err { color: #9b2c22; }
+.msg.ok { color: #2f5d3a; }
+ol.steps { margin: 0 0 8px; padding-left: 22px; font-size: 15px; line-height: 22px; }
+ol.steps li { margin-bottom: 4px; }
+.results { list-style: none; margin: 12px 0 0; padding: 0; max-height: 420px; overflow: auto; }
+.results li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(43,33,24,.12); }
+.results .t { flex: 1; min-width: 0; font-size: 15px; line-height: 20px; }
+.results .t b { font-weight: 500; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.results .t span { color: #6b5a48; font-size: 13px; }
+.results .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.tag { display: inline-block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; margin-left: 6px; background: #e8dcc5; color: #4a3b2b; }
+.tray { margin-top: 24px; }
+.tray ul { list-style: none; padding: 0; margin: 0; }
+.tray li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(43,33,24,.12); font-size: 15px; line-height: 22px; }
+.empty { color: #6b5a48; font-style: italic; font-size: 15px; }
+.hide { display: none !important; }
+.signin { max-width: 560px; margin: 0 auto; }
+@media (max-width: 560px) { h1 { font-size: 40px; } .wrap { padding: 24px 16px 80px; } .desk { padding: 12px; } .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="beam" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Librarian’s Desk</h1>
+      <p>Add new books to the Nadirbook Club Library, or move a book to Read or Immediate TBR.</p>
+    </div>
+    <div class="who"><span id="who"></span><button class="link hide" id="signout" type="button">Sign out</button><a href="./">Back to the library</a></div>
+  </header>
+
+  <!-- sign in -->
+  <section id="signinView" class="desk signin">
+    <div class="card">
+      <h2>Sign in</h2>
+      <p>Changes are saved straight into the library’s GitHub repository, so signing in uses a GitHub access token that only you hold. Nobody without it can change the library.</p>
+      <details>
+        <summary style="cursor:pointer;font-size:15px">First time? Make your token (2 minutes)</summary>
+        <ol class="steps">
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a> (signed in as gcosgun-ai).</li>
+          <li>Name it “Librarian’s Desk” and choose an expiration.</li>
+          <li><b>Repository access:</b> Only select repositories → <b>nadirbook-club-library</b>.</li>
+          <li><b>Permissions → Repository permissions → Contents:</b> Read and write.</li>
+          <li>Generate the token, copy it, and paste it below. GitHub shows it only once.</li>
+        </ol>
+      </details>
+      <form id="signinForm" autocomplete="off">
+        <label for="token">GitHub access token</label>
+        <input id="token" type="password" spellcheck="false" placeholder="github_pat_…" required>
+        <label class="check"><input id="remember" type="checkbox" checked> Keep me signed in on this device</label>
+        <button class="btn" type="submit" id="signinBtn">Sign in</button>
+        <div class="msg" id="signinMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- desk -->
+  <section id="deskView" class="hide">
+    <div class="desk">
+      <div class="grid">
+        <div class="card">
+          <h2>Add a new book</h2>
+          <form id="addForm">
+            <label for="title">Title</label>
+            <input id="title" type="text" required>
+            <label for="author">Author</label>
+            <input id="author" type="text">
+            <div class="row">
+              <div><label for="genre">Genre</label><select id="genre"></select></div>
+              <div><label for="lang">Language</label>
+                <select id="lang"><option value="tr">Turkish</option><option value="en">English</option><option value="de">German</option><option value="fr">French</option><option value="es">Spanish</option><option value="it">Italian</option><option value="">Other</option></select></div>
+            </div>
+            <label for="shelf">Shelf</label>
+            <select id="shelf"><option value="">Its genre case (the Stacks)</option><option value="t">Immediate TBR</option><option value="r">Read</option></select>
+            <button class="btn" type="submit">Add to the cart</button>
+            <div class="msg" id="addMsg" role="status"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Move a book</h2>
+          <label for="find">Find a title or author</label>
+          <input id="find" type="search" placeholder="e.g. Kar, Pamuk, Piranesi">
+          <ul class="results" id="results"></ul>
+        </div>
+      </div>
+
+      <div class="card tray">
+        <h2>Book cart</h2>
+        <p class="empty" id="trayEmpty">No changes yet. Add a book or move one, then save.</p>
+        <ul id="tray"></ul>
+        <button class="btn" type="button" id="saveBtn" disabled>Save to the library</button>
+        <div class="msg" id="saveMsg" role="status"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var OWNER = 'gcosgun-ai', REPO = 'nadirbook-club-library', FILE = 'books.json', BRANCH = 'main', KEY = 'nadirbook-token';
+  var GENRES = ["Literary Fiction", "Classics", "Mystery & Thriller", "Sci-Fi & Fantasy", "Horror", "Romance", "Historical Fiction", "Philosophy", "History & Politics", "Psychology & Self-Help", "Science & Nature", "Biography & Memoir", "Poetry & Essays", "Magazines", "Children & Young Adult", "Language & Reference"];
+  var SHELF = { '': 'Stacks', t: 'Immediate TBR', r: 'Read' };
+  var token = null, books = [], pending = [];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function store(get, val) {
+    try {
+      if (get) return localStorage.getItem(KEY) || sessionStorage.getItem(KEY);
+      localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);
+      if (val) (val.remember ? localStorage : sessionStorage).setItem(KEY, val.token);
+    } catch (e) { return null; }
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    return fetch('https://api.github.com' + path, {
+      method: opts.method || 'GET',
+      headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: 'no-store'
+    }).then(function (r) {
+      if (r.ok) return r.json();
+      return r.text().then(function (t) { var e = new Error(t); e.status = r.status; throw e; });
+    });
+  }
+  function decode(b64) { var bin = atob(b64.replace(/\s/g, '')); var bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
+  function encode(str) { var bytes = new TextEncoder().encode(str), bin = ''; for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
+  function norm(s) { return (s || '').toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function key(b) { return norm(b[0]) + '|' + norm(b[1]); }
+  function serialize(list) { return '[\n' + list.map(function (b) { return JSON.stringify(b); }).join(',\n') + '\n]\n'; }
+
+  function load() {
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE + '?ref=' + BRANCH).then(function (f) {
+      books = JSON.parse(decode(f.content)); return f.sha;
+    });
+  }
+  function explain(e) {
+    if (e.status === 401) return 'GitHub did not accept that token. Check it was copied in full and has not expired.';
+    if (e.status === 403) return 'This token is not allowed to change the library. Give it “Contents: Read and write” on nadirbook-club-library.';
+    if (e.status === 404) return 'This token cannot see nadirbook-club-library. Under Repository access, select that repository.';
+    if (e.status === 409) return 'The library changed while you were working. Press Save again.';
+    return 'Something went wrong talking to GitHub (' + (e.status || 'network') + '). Try again in a moment.';
+  }
+
+  function signIn(t, remember) {
+    token = t.trim();
+    $('signinBtn').disabled = true; $('signinMsg').className = 'msg'; $('signinMsg').textContent = 'Checking your token…';
+    return api('/repos/' + OWNER + '/' + REPO).then(function (repo) {
+      if (!repo.permissions || !repo.permissions.push) { var e = new Error('read only'); e.status = 403; throw e; }
+      return Promise.all([load(), api('/user').catch(function () { return {}; })]);
+    }).then(function (res) {
+      store(false, { token: token, remember: remember });
+      $('who').textContent = 'Signed in' + (res[1].login ? ' as ' + res[1].login : '');
+      $('signout').classList.remove('hide');
+      $('signinView').classList.add('hide'); $('deskView').classList.remove('hide');
+      $('token').value = '';
+      search();
+    }).catch(function (e) {
+      token = null; store(false);
+      $('signinMsg').className = 'msg err'; $('signinMsg').textContent = explain(e);
+      $('signinView').classList.remove('hide'); $('deskView').classList.add('hide');
+    }).then(function () { $('signinBtn').disabled = false; });
+  }
+
+  /* ----- cart ----- */
+  function current(b) {
+    var k = key(b), st = b[4] || '';
+    pending.forEach(function (p) { if (p.type === 'move' && p.key === k) st = p.status; });
+    return st;
+  }
+  function renderTray() {
+    var ul = $('tray'); ul.innerHTML = '';
+    pending.forEach(function (p, i) {
+      var li = document.createElement('li'), s = document.createElement('span');
+      s.textContent = p.type === 'add' ? 'New: ' + p.row[0] + (p.row[1] ? ' — ' + p.row[1] : '') + ' → ' + (p.row[4] ? SHELF[p.row[4]] : GENRES[p.row[2]])
+                                       : 'Move: ' + p.title + ' → ' + SHELF[p.status];
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'link'; x.textContent = 'Undo';
+      x.addEventListener('click', function () { pending.splice(i, 1); renderTray(); search(); });
+      li.appendChild(s); li.appendChild(x); ul.appendChild(li);
+    });
+    $('trayEmpty').classList.toggle('hide', pending.length > 0);
+    $('saveBtn').disabled = pending.length === 0;
+  }
+
+  $('addForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var row = [$('title').value.trim(), $('author').value.trim(), +$('genre').value, $('lang').value, $('shelf').value];
+    if (!row[0]) return;
+    var k = key(row), dup = books.some(function (b) { return key(b) === k; }) || pending.some(function (p) { return p.type === 'add' && key(p.row) === k; });
+    if (dup) { $('addMsg').className = 'msg err'; $('addMsg').textContent = 'That book is already in the library. Use “Move a book” to change its shelf.'; return; }
+    pending.push({ type: 'add', row: row }); renderTray();
+    $('addMsg').className = 'msg ok'; $('addMsg').textContent = '“' + row[0] + '” is in the cart. Save when you’re done.';
+    $('title').value = ''; $('author').value = ''; $('title').focus();
+  });
+
+  function search() {
+    var q = norm($('find').value), ul = $('results'); ul.innerHTML = '';
+    if (!q) { var li0 = document.createElement('li'); li0.className = 'empty'; li0.textContent = 'Type to search ' + books.length.toLocaleString('en') + ' books.'; ul.appendChild(li0); return; }
+    var hits = books.filter(function (b) { return norm(b[0] + ' ' + b[1]).indexOf(q) !== -1; }).slice(0, 40);
+    if (!hits.length) { var li1 = document.createElement('li'); li1.className = 'empty'; li1.textContent = 'No book matches. Add it as a new book instead.'; ul.appendChild(li1); return; }
+    hits.forEach(function (b) {
+      var st = current(b), li = document.createElement('li'), t = document.createElement('div'), title = document.createElement('b'), sub = document.createElement('span');
+      t.className = 't'; title.textContent = b[0]; sub.textContent = (b[1] || 'Unknown author') + ' · ' + GENRES[b[2]];
+      var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = SHELF[st]; sub.appendChild(tag);
+      t.appendChild(title); t.appendChild(sub); li.appendChild(t);
+      var acts = document.createElement('div'); acts.className = 'acts';
+      [['r', 'Read'], ['t', 'TBR'], ['', 'Stacks']].forEach(function (a) {
+        if (a[0] === st) return;
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn small' + (a[0] === 'r' ? '' : ' ghost'); btn.textContent = a[1];
+        btn.setAttribute('aria-label', 'Move ' + b[0] + ' to ' + SHELF[a[0]]);
+        btn.addEventListener('click', function () {
+          var k = key(b);
+          pending = pending.filter(function (p) { return !(p.type === 'move' && p.key === k); });
+          if (a[0] !== (b[4] || '')) pending.push({ type: 'move', key: k, title: b[0], status: a[0] });
+          renderTray(); search();
+        });
+        acts.appendChild(btn);
+      });
+      li.appendChild(acts); ul.appendChild(li);
+    });
+  }
+  var timer; $('find').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 120); });
+
+  $('saveBtn').addEventListener('click', function () {
+    var btn = this; btn.disabled = true; $('saveMsg').className = 'msg'; $('saveMsg').textContent = 'Saving…';
+    var adds = 0, moves = 0;
+    load().then(function (sha) {           /* re-read the latest list, then apply the cart to it */
+      pending.forEach(function (p) {
+        if (p.type === 'add') { if (!books.some(function (b) { return key(b) === key(p.row); })) { books.push(p.row); adds++; } }
+        else books.forEach(function (b) { if (key(b) === p.key) { b[4] = p.status; moves++; } });
+      });
+      var parts = []; if (adds) parts.push('add ' + adds + ' book' + (adds > 1 ? 's' : '')); if (moves) parts.push('move ' + moves + ' book' + (moves > 1 ? 's' : ''));
+      return api('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE, { method: 'PUT', body: { message: 'Librarian’s Desk: ' + (parts.join(', ') || 'update'), content: encode(serialize(books)), sha: sha, branch: BRANCH } });
+    }).then(function () {
+      pending = []; renderTray(); search();
+      $('saveMsg').className = 'msg ok'; $('saveMsg').textContent = 'Saved. The library will show your changes in about a minute.';
+    }).catch(function (e) {
+      $('saveMsg').className = 'msg err'; $('saveMsg').textContent = explain(e);
+      if (e.status === 401) { store(false); }
+      btn.disabled = pending.length === 0;
+      load().then(search).catch(function () {});
+    });
+  });
+
+  $('signinForm').addEventListener('submit', function (e) { e.preventDefault(); signIn($('token').value, $('remember').checked); });
+  $('signout').addEventListener('click', function () {
+    token = null; store(false); pending = []; renderTray();
+    $('who').textContent = ''; this.classList.add('hide');
+    $('deskView').classList.add('hide'); $('signinView').classList.remove('hide');
+    $('signinMsg').className = 'msg'; $('signinMsg').textContent = 'Signed out.';
+  });
+  window.addEventListener('beforeunload', function (e) { if (pending.length) { e.preventDefault(); e.returnValue = ''; } });
+
+  GENRES.forEach(function (g, i) { var o = document.createElement('option'); o.value = i; o.textContent = g; $('genre').appendChild(o); });
+  renderTray();
+  var saved = store(true); if (saved) signIn(saved, !!(function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } })());
+})();
+</script>
+</body>
+</html>

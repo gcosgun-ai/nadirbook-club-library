@@ -10,4 +10,8 @@ A Kindle library as a 3D reading room: 1,832 books on walnut bookcases, shelved 
 
 Click a book to pull it off the shelf and see its catalogue card. Search finds any title or author (Turkish letters and accents are ignored).
 
-The whole site is one file, `index.html`, with no dependencies beyond Google Fonts.
+## Files
+
+- `index.html` — the library itself
+- `books.json` — the book list: one `[title, author, genre number, language, shelf]` row per book, where shelf is `"t"` (Immediate TBR), `"r"` (Read) or empty
+- `admin.html` — the **Librarian's Desk**: sign in with a GitHub token to add books or move them to Read / Immediate TBR. Saving commits `books.json`, and the site updates about a minute later.
