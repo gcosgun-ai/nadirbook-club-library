@@ -93,14 +93,14 @@ ol.steps li { margin-bottom: 4px; }
       <h2>Sign in</h2>
       <p>Changes are saved straight into the library’s GitHub repository, so signing in uses a GitHub access token that only you hold. Nobody without it can change the library.</p>
       <details>
-        <summary style="cursor:pointer;font-size:15px">First time? Make your token (2 minutes)</summary>
+        <summary style="cursor:pointer;font-size:15px">First time? Make your token (1 minute)</summary>
         <ol class="steps">
-          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a> (signed in as gcosgun-ai).</li>
-          <li>Name it “Librarian’s Desk” and choose an expiration.</li>
-          <li><b>Repository access:</b> Only select repositories → <b>nadirbook-club-library</b>.</li>
-          <li><b>Permissions → Repository permissions → Contents:</b> Read and write.</li>
-          <li>Generate the token, copy it, and paste it below. GitHub shows it only once.</li>
+          <li>Open <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Librarian%27s%20Desk" target="_blank" rel="noopener">this pre-filled GitHub token page</a> (signed in as gcosgun-ai). The name and the <b>public_repo</b> box are already filled in.</li>
+          <li>Pick an <b>Expiration</b> (for example 90 days or “No expiration”).</li>
+          <li>Scroll down and click the green <b>Generate token</b> button. GitHub may ask for your password first.</li>
+          <li>On the next page, click the <b>copy icon</b> next to the token that starts with <b>ghp_</b>, and paste it below. GitHub shows it only once.</li>
         </ol>
+        <p style="font-size:13px;line-height:18px;color:#6b5a48">Prefer a fine-grained token (github_pat_…)? It works too: give it access to nadirbook-club-library only, with Contents set to Read and write.</p>
       </details>
       <form id="signinForm" autocomplete="off">
         <label for="token">GitHub access token</label>
